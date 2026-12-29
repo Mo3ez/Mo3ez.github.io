@@ -2,28 +2,48 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-  <title>Abdelmouez Amine | Pentester Red Team — Alternance cybersécurité offensive 2027</title>
-  <meta name="description" content="Abdelmouez Amine, futur ingénieur ESIEA en cybersécurité. 575+ pts Root-Me, home lab Active Directory, phishing Gophish, pentest Android. Recherche une alternance en cybersécurité offensive (pentest / Red Team) pour septembre 2027 en Île-de-France.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abdelmouez Amine — Pentest &amp; Sécurité des applications IA</title>
+  <meta name="description" content="Abdelmouez Amine, élève-ingénieur en cybersécurité à l'ESIEA. Recherche une alternance de 24 mois en Pentest et Sécurité des applications IA dès septembre 2027.">
   <meta name="author" content="Abdelmouez Amine">
   <link rel="canonical" href="https://www.abdelmouezamine.fr/">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Abdelmouez Amine — Pentester / Red Team">
-  <meta property="og:description" content="Futur ingénieur ESIEA cybersécurité. Recherche alternance pentest / Red Team septembre 2027. Pose tes questions à mon chatbot !">
+  <meta property="og:title" content="Abdelmouez Amine — Pentest &amp; Sécurité des applications IA">
+  <meta property="og:description" content="Élève-ingénieur ESIEA cybersécurité. Recherche alternance 24 mois dès septembre 2027.">
   <meta property="og:url" content="https://www.abdelmouezamine.fr/">
   <meta name="twitter:card" content="summary">
+
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Abdelmouez Amine","url":"https://www.abdelmouezamine.fr","email":"mailto:abdelmouezamine@gmail.com","telephone":"+33767091154","jobTitle":"Étudiant en cybersécurité offensive (pentest / Red Team)","alumniOf":"ESIEA","sameAs":["https://linkedin.com/in/abdelmouez","https://github.com/Mo3ez"]}
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdelmouez Amine",
+    "url": "https://www.abdelmouezamine.fr",
+    "email": "mailto:abdelmouezamine@gmail.com",
+    "telephone": "+33767091154",
+    "jobTitle": "Élève-ingénieur en cybersécurité — Pentest & Sécurité des applications IA",
+    "alumniOf": "ESIEA",
+    "sameAs": [
+      "https://linkedin.com/in/abdelmouez",
+      "https://github.com/Mo3ez"
+    ]
+  }
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+  <!-- Fonts : Space Grotesk (éditorial) + JetBrains Mono (technique) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="chatbot.css">
+  <!-- Chatbot : décommenter lorsque chatbot.css / chatbot.js sont prêts -->
+  <!-- <link rel="stylesheet" href="chatbot.css"> -->
 
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-family='Share Tech Mono, monospace' font-size='80' fill='%23ff3366' text-anchor='middle' font-weight='bold' filter='url(%23glow)'%3EA%3C/text%3E%3Cdefs%3E%3Cfilter id='glow' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur in='SourceAlpha' stdDeviation='4' result='blur' /%3E%3CfeMerge%3E%3CfeMergeNode in='blur' /%3E%3CfeMergeNode in='SourceGraphic' /%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3C/svg%3E">
+  <!-- Favicon minimaliste -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230c0c0e'/%3E%3Ctext x='50' y='67' font-family='monospace' font-size='54' fill='%23e5a93c' text-anchor='middle' font-weight='700'%3EA%3C/text%3E%3C/svg%3E">
 
-  <!-- Google tag (gtag.js) -->
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-L56LT4RHW1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -31,238 +51,391 @@
     gtag('js', new Date());
     gtag('config', 'G-L56LT4RHW1');
   </script>
-
 </head>
 <body>
 
-  <!-- Curseur personnalisé -->
-  <div class="cursor"></div>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Accueil">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>abdelmouez<span class="accent">.</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Canvas pour fond binaire -->
-  <canvas id="matrix"></canvas>
-
-  <!-- Navigation fixe -->
-  <nav class="navbar">
-    <ul>
-      <li><a href="#header" class="nav-link">Accueil</a></li>
-      <li><a href="#profil" class="nav-link">Profil</a></li>
-      <li><a href="#competences" class="nav-link">Compétences</a></li>
-      <li><a href="#experiences" class="nav-link">Expériences</a></li>
-      <li><a href="#projets" class="nav-link">Projets</a></li>
-      <li><a href="#statistiques" class="nav-link">Stats</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
-    </ul>
-  </nav>
-
-  <main>
-    <!-- Header -->
-    <section id="header" class="section header-section">
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero reveal">
       <div class="container">
-        <div style="display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap;">
-          <img src="assets/qr-email.png" alt="QR code" onclick="gtag('event', 'scan_qr', {'event_category': 'engagement', 'event_label': 'QR vers email'});" style="width: 150px; height: 150px;">
-          <h1 class="glitch" data-text="ABDELMOUEZ AMINE">ABDELMOUEZ AMINE</h1>
+        <div class="status-badge">
+          <span class="status-pulse" aria-hidden="true"></span>
+          <span>Disponible en alternance — Septembre 2027 (24 mois)</span>
         </div>
-        <p class="subtitle">Cybersecurity • Pentester • Red Team</p>
-        <a href="assets/cv.pdf" download class="btn btn-cv" id="download-cv">
-          <i class="fas fa-download"></i> Télécharger CV
-        </a>
-        <div class="social-row">
-          <a href="https://linkedin.com/in/abdelmouez" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/Mo3ez" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="mailto:abdelmouezamine@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+
+        <h1 class="hero-title">
+          Abdelmouez Amine<span class="accent">.</span><br>
+          <span class="muted">Pentest &amp; Sécurité des applications IA</span>
+        </h1>
+
+        <p class="hero-desc">
+          Élève-ingénieur en cybersécurité à l’ESIEA (3<sup>e</sup> année). Je conçois des garde-fous pour les applications IA, mène des audits techniques et m’entraîne en environnement de labo offensif et défensif. Préparation OSCP en cours.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projets" class="btn btn-primary">Voir mes travaux</a>
+          <a href="assets/cv.pdf" download="CV_Abdelmouez_Amine.pdf" class="btn btn-ghost" id="download-cv">
+            <i class="fas fa-arrow-down" aria-hidden="true"></i> Télécharger le CV
+          </a>
         </div>
-        <p style="margin-top: 1rem; color: var(--accent-green); font-family: var(--font-mono);">Recherche alternance cybersécurité offensive (Red Team) — septembre 2027 · Île-de-France</p>
+
+        <div class="hero-meta">
+          <a href="https://github.com/Mo3ez" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/Mo3ez</a>
+          <a href="https://linkedin.com/in/abdelmouez" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> linkedin.com/in/abdelmouez</a>
+          <span class="meta-item"><i class="fas fa-terminal"></i> Root-Me : Azzaooo</span>
+        </div>
       </div>
     </section>
 
-    <!-- Profil -->
-    <section id="profil" class="section">
-      <div class="container">
-        <h2 class="section-title">Profil</h2>
-        <div class="profil-content">
-
-          <p style="color: var(--accent-green); font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.8rem;">// QUI JE SUIS</p>
-          <p style="margin-bottom: 1.8rem;">
-            Élève-ingénieur en cybersécurité à l'<strong style="color: var(--accent-red);">ESIEA</strong>, issu d'un <strong style="color: var(--accent-red);">BTS CIEL option IR</strong> —
-            passionné par l'offensif, le pentesting et les activités <strong style="color: var(--accent-red);">Red Team</strong>.
-          </p>
-
-          <p style="color: var(--accent-green); font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.8rem;">// CE QUE JE FAIS</p>
-          <p style="margin-bottom: 0.5rem;">▸ <strong>Home Lab perso</strong> : attaque (Kali, Metasploit) et défense (Active Directory, Debian) — Kerberoasting, Pass-the-Hash</p>
-          <p style="margin-bottom: 0.5rem;">▸ <strong>Stage cyber</strong> : audit réseau + campagne de phishing Gophish montée de A à Z (validée par la direction)</p>
-          <p style="margin-bottom: 0.5rem;">▸ <strong style="color: var(--accent-green);">575+ points Root-Me</strong> — Web offensif : SQLi, XSS, PHP injection, JWT bypass</p>
-          <p style="margin-bottom: 0.5rem;">▸ CTF réguliers + mentorat avec un ingénieur en cybersécurité</p>
-          <p style="margin-bottom: 1.8rem;">▸ Certification <strong>eJPT</strong> en cours (INE Security)</p>
-
-          <p style="color: var(--accent-green); font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 0.8rem;">// CE QUE JE CHERCHE</p>
-          <p>
-            Alternance en <strong style="color: var(--accent-red);">cybersécurité offensive</strong> à partir de septembre 2027 —
-            missions de tests d'intrusion, montée en compétence aux côtés de pros.
-            Rigoureux, autonome, bon esprit d'équipe.
-          </p>
-
+    <!-- Bandeau de métriques clés -->
+    <section class="metrics-strip reveal" aria-label="Chiffres clés">
+      <div class="container metrics-grid">
+        <div class="metric">
+          <span class="metric-value">94,4%</span>
+          <span class="metric-label">Détection adversariale (anti-prompt-injection)</span>
         </div>
+        <div class="metric">
+          <span class="metric-value">94,5%</span>
+          <span class="metric-label">Précision citations sur 127 cas annotés</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">&gt;95%</span>
+          <span class="metric-label">Précision vision IA — Projet SAM</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">575+</span>
+          <span class="metric-label">Points Root-Me · 46 challenges</span>
+        </div>
+        <div class="metric">
+          <span class="metric-value">&lt;10%</span>
+          <span class="metric-label">Taux de clic — Phishing interne</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projets / Études de cas -->
+    <section id="projets" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">01 / Travaux sélectionnés</p>
+          <h2>Études de cas &amp; Projets</h2>
+        </div>
+
+        <div class="projects-list">
+          <!-- Projet 01 -->
+          <article class="project-row">
+            <div class="project-visual">
+              <div class="visual-placeholder">
+                <i class="fas fa-shield-halved"></i>
+                <span>Architecture 3 couches · PII &amp; Anti-Injection</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">01</span>
+                <span class="project-date">Oct. 2026 — Présent</span>
+              </div>
+              <h3>Microservice de Sécurité IA &amp; Vérification de Citations</h3>
+              <p class="project-summary">
+                Conception backend et sécurité d’un microservice de vérification de citations juridiques pour une plateforme SaaS (projet confidentiel). Traitement local via Ollama, anonymisation des données personnelles (Presidio) et journalisation d’audit chaînée SHA-256.
+              </p>
+              <ul class="project-points">
+                <li>Garde-fou anti-prompt-injection en 3 couches : <strong>94,4%</strong> de cas adversariaux détectés (17/18).</li>
+                <li>Évalué sur 127 citations annotées : <strong>94,5%</strong> de précision, 100% des citations inventées bloquées.</li>
+                <li>Suite de 46 tests automatisés sous Python / FastAPI / Pydantic.</li>
+              </ul>
+              <div class="tags">
+                <span>Python</span><span>FastAPI</span><span>Ollama</span><span>Presidio</span><span>SHA-256</span><span>Anti-Prompt-Injection</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 02 -->
+          <article class="project-row">
+            <div class="project-visual">
+              <div class="visual-placeholder">
+                <i class="fas fa-microchip"></i>
+                <span>YOLOv8 + OpenCV + ArUco · Jetson Orin Nano</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">02</span>
+                <span class="project-date">Janv. 2026 — Juin 2026</span>
+              </div>
+              <h3>SAM — Supervision Industrielle par Vision IA</h3>
+              <p class="project-summary">
+                Chef de projet (équipe de 3, partenariat Jogam Composants). Détection temps réel de l’état de machines-outils sur NVIDIA Jetson Orin Nano. Pipeline restructuré : YOLOv8 repère les colonnes lumineuses, OpenCV identifie la couleur de la LED allumée et des marqueurs ArUco associent chaque colonne à sa machine.
+              </p>
+              <ul class="project-points">
+                <li>Validation pilote : <strong>&gt;95% de précision</strong> avec une latence inférieure à 5 secondes.</li>
+                <li>Backend Flask / MariaDB, reverse proxy Nginx HTTPS sous Docker et VPN Tailscale.</li>
+              </ul>
+              <div class="tags">
+                <span>YOLOv8</span><span>OpenCV</span><span>ArUco</span><span>Jetson Orin Nano</span><span>Flask</span><span>Docker</span><span>Tailscale</span>
+              </div>
+              <a href="https://github.com/Mo3ez/Machines_Outils_2026" target="_blank" rel="noopener" class="text-link">
+                Voir le dépôt GitHub <i class="fas fa-arrow-up-right-from-square"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Projet 03 -->
+          <article class="project-row">
+            <div class="project-visual">
+              <div class="visual-placeholder">
+                <i class="fas fa-network-wired"></i>
+                <span>Audit VoIP 3CX · Phishing Gophish</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">03</span>
+                <span class="project-date">Mai 2025 — Juil. 2025</span>
+              </div>
+              <h3>Audit Sécurité &amp; Sensibilisation — Iboo-Technologies</h3>
+              <p class="project-summary">
+                Stage Cybersécurité, Systèmes &amp; Réseaux. Audit autorisé de l’infrastructure de téléphonie IP 3CX interne (énumération, analyse TLS, tests de force brute) avec rapport de remédiation remis en interne, et déploiement d’une campagne de phishing complète.
+              </p>
+              <ul class="project-points">
+                <li>Campagne Gophish auprès de l’ensemble des collaborateurs : 1 seul clic (&lt;10%), bilan restitué.</li>
+                <li>Administration multi-clients PME (10 à 50 postes) sous Azure, Intune, AD et PowerShell.</li>
+              </ul>
+              <div class="tags">
+                <span>3CX VoIP</span><span>Gophish</span><span>Burp Suite</span><span>Nmap</span><span>Wireshark</span><span>Azure</span><span>Active Directory</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 04 -->
+          <article class="project-row">
+            <div class="project-visual">
+              <div class="visual-placeholder">
+                <i class="fas fa-flask"></i>
+                <span>Home Lab · Attaque / Défense</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">04</span>
+                <span class="project-date">2025 — Présent</span>
+              </div>
+              <h3>Home Lab Offensif, Mobile &amp; Défensif</h3>
+              <p class="project-summary">
+                Environnement virtualisé isolé (VirtualBox / Kali Linux) dédié à la pratique offensive et à l’expérimentation d’outils open source de sécurité — notamment <a href="https://github.com/bittersecurity/decepticon" target="_blank" rel="noopener" class="inline-link">Decepticon</a> (bittersecurity) en labo.
+              </p>
+              <ul class="project-points">
+                <li>Pentest mobile Android : génération de payloads (msfvenom), sessions Meterpreter, repackaging APKTool.</li>
+                <li>Scénarios Active Directory : énumération, Kerberoasting, Pass-the-Hash.</li>
+              </ul>
+              <div class="tags">
+                <span>Kali Linux</span><span>VirtualBox</span><span>Decepticon</span><span>Metasploit</span><span>APKTool</span><span>Active Directory</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Projet 05 -->
+          <article class="project-row">
+            <div class="project-visual">
+              <div class="visual-placeholder">
+                <i class="fas fa-globe"></i>
+                <span>MD-CORE · Solutions digitales</span>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">05</span>
+                <span class="project-date">Août 2026 — Présent</span>
+              </div>
+              <h3>MD-CORE — Micro-entreprise IT, IA &amp; Automatisation</h3>
+              <p class="project-summary">
+                Conception, vente et déploiement de solutions web et d’automatisation sur mesure pour professionnels. Premier client livré en moins de 15 jours (site vitrine responsive avec SEO local et formulaire de devis en ligne pour un garage automobile).
+              </p>
+              <div class="tags">
+                <span>Développement Web</span><span>SEO local</span><span>Automatisation</span><span>Conseil IT</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parcours -->
+    <section id="parcours" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">02 / Formation &amp; Certification</p>
+          <h2>Parcours</h2>
+        </div>
+
+        <ol class="timeline">
+          <li>
+            <span class="tl-date">2026 — 2029</span>
+            <div class="tl-content">
+              <h3>Cycle Ingénieur Cybersécurité — ESIEA</h3>
+              <p>Ivry-sur-Seine · 3<sup>e</sup> année en cours. Semestre académique international prévu à Sousse (Tunisie) de février à mai 2027.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tl-date">Printemps 2027</span>
+            <div class="tl-content">
+              <h3>Certification OSCP (en préparation)</h3>
+              <p>Entraînement régulier en labo, Root-Me (575+ pts, 46 challenges sous le pseudo Azzaooo) et mentorat hebdomadaire avec un ingénieur cybersécurité depuis juillet 2025.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tl-date">2024 — 2026</span>
+            <div class="tl-content">
+              <h3>BTS CIEL option IR — Lycée de l’Hyrôme</h3>
+              <p>Chemillé-en-Anjou · Obtenu avec <strong>15/20 de moyenne</strong>.</p>
+            </div>
+          </li>
+          <li>
+            <span class="tl-date">2024</span>
+            <div class="tl-content">
+              <h3>Baccalauréat Général</h3>
+              <p>Spécialités Mathématiques &amp; NSI (Numérique et Sciences Informatiques).</p>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- Compétences -->
-    <section id="competences" class="section">
+    <section id="competences" class="section reveal">
       <div class="container">
-        <h2 class="section-title">Compétences</h2>
-        <div class="skills-grid">
-          <div class="skill-card"><i class="fas fa-shield-alt"></i> Cybersécurité</div>
-          <div class="skill-card"><i class="fab fa-python"></i> Python / Automatisation</div>
-          <div class="skill-card"><i class="fas fa-network-wired"></i> Réseaux & Admin</div>
-          <div class="skill-card"><i class="fas fa-bug"></i> Analyse vulnérabilités</div>
-          <div class="skill-card"><i class="fas fa-tasks"></i> Gestion de projets</div>
-          <div class="skill-card"><i class="fab fa-linux"></i> Linux/Windows</div>
-          <div class="skill-card"><i class="fas fa-database"></i> SQL / Traitement données</div>
-          <div class="skill-card"><i class="fas fa-code"></i> HTML/CSS/JS</div>
-          <div class="skill-card"><i class="fas fa-bolt"></i> Metasploit</div>
-          <div class="skill-card"><i class="fas fa-search"></i> Nmap</div>
-          <div class="skill-card"><i class="fas fa-eye"></i> Wireshark</div>
-          <div class="skill-card"><i class="fas fa-hammer"></i> Gobuster</div>
+        <div class="section-head">
+          <p class="eyebrow">03 / Stack technique</p>
+          <h2>Compétences</h2>
+        </div>
+
+        <div class="skills-columns">
+          <div class="skill-group">
+            <h3><span class="accent">/</span> Pentest &amp; Audit</h3>
+            <ul>
+              <li>Tests d’intrusion Web (SQLi, XSS, LFI, JWT bypass, OWASP Top 10)</li>
+              <li>Audit réseau &amp; VoIP (3CX)</li>
+              <li>Ingénierie sociale (Gophish) &amp; rapports de remédiation</li>
+              <li>Kali Linux, Burp Suite, Metasploit, APKTool</li>
+              <li>Nmap, Wireshark, SQLMap, Hydra, Hashcat, Gobuster</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3><span class="accent">/</span> Sécurité IA &amp; Dev</h3>
+            <ul>
+              <li>Garde-fous anti-prompt-injection</li>
+              <li>RAG, embeddings &amp; LLM locaux (Ollama)</li>
+              <li>Anonymisation PII (Presidio) &amp; audit chaîné</li>
+              <li>Vision par ordinateur (YOLOv8, OpenCV)</li>
+              <li>Python (FastAPI, Flask), Bash, PowerShell, SQL, Git</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3><span class="accent">/</span> Systèmes &amp; Cloud</h3>
+            <ul>
+              <li>Linux, Windows Server, Active Directory</li>
+              <li>Microsoft Azure &amp; Intune</li>
+              <li>Cisco (VLAN, VPN, SSH) &amp; Tailscale</li>
+              <li>Docker, Docker Compose &amp; Nginx (HTTPS/TLS)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Expériences (terminal interactif) -->
-    <section id="experiences" class="section">
+    <!-- Terminal interactif -->
+    <section id="terminal" class="section reveal">
       <div class="container">
-        <h2 class="section-title">Expériences</h2>
-        <div class="terminal" id="interactive-terminal">
-          <div class="terminal-header">
-            <span class="terminal-title">user@abdelmouez:~$</span>
-            <span class="terminal-controls">✕</span>
-          </div>
-          <div class="terminal-body" id="terminal-body"></div>
-          <div class="terminal-input-line">
-            <span class="prompt">$</span>
-            <input type="text" id="terminal-input" placeholder="Tapez une commande" autocomplete="off">
-          </div>
+        <div class="section-head">
+          <p class="eyebrow">04 / Mode CLI</p>
+          <h2>Terminal interactif</h2>
+          <p class="section-sub">Explore mon parcours en ligne de commande. Tape <code>help</code> pour afficher les commandes disponibles (ou <code>scan</code> pour tester la reconnaissance client).</p>
         </div>
-        <p class="terminal-hint">* Explore mon parcours avec des commandes comme <strong>ls</strong>, <strong>cd</strong>, <strong>cat</strong>. Tape <strong>help</strong> pour plus d'infos.</p>
-      </div>
-    </section>
 
-    <!-- Projets -->
-    <section id="projets" class="section">
-      <div class="container">
-        <h2 class="section-title">Projets</h2>
-        <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
-
-          <div class="skill-card" style="text-align: left; padding: 1.8rem;">
-            <i class="fas fa-mobile-alt" style="display: block; text-align: center;"></i>
-            <h3 style="color: var(--accent-red); font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 0.8rem;">Pentest Android</h3>
-            <p style="font-size: 0.9rem; line-height: 1.7; color: #ccc;">Payload Metasploit intégré dans une APK malveillante. Session Meterpreter avec accès caméra, micro et fichiers. Rapport d'analyse des risques.</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-green); font-family: var(--font-mono);">Kali · Metasploit · msfvenom · APKTool</p>
+        <div class="terminal-window" id="interactive-terminal">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">guest@abdelmouez: ~</span>
           </div>
-
-          <div class="skill-card" style="text-align: left; padding: 1.8rem;">
-            <i class="fas fa-industry" style="display: block; text-align: center;"></i>
-            <h3 style="color: var(--accent-red); font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 0.8rem;">SAM — Supervision Industrielle par IA</h3>
-            <p style="font-size: 0.9rem; line-height: 1.7; color: #ccc;">Supervision de machines-outils par caméras (projet BTS 2026, équipe de 3, commanditaire Jogam Composants). YOLOv8 repère la colonne lumineuse, la couleur est identifiée, l'état est horodaté en base et affiché sur un dashboard web temps réel. Ma part : vision, IA, interface web et sécurité applicative.</p>
-            <p style="font-size: 0.85rem; line-height: 1.6; color: #aaa; margin-top: 0.8rem;">Flux RTSP via FFmpeg · association machine/colonne par marqueurs ArUco · rôles admin/technicien/superviseur · hachage scrypt, SQL paramétré, CSP, cookies sécurisés · HTTPS Nginx, base en SSL · 3 services Docker Compose · tests pytest.</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-green); font-family: var(--font-mono);">Python · Flask · YOLOv8 · OpenCV · MySQL · Nginx · Docker</p>
-            <a class="project-link" href="https://github.com/Mo3ez/Machines_Outils_2026" target="_blank" rel="noopener"><i class="fab fa-github" style="display:inline;"></i> Voir le code sur GitHub</a>
-          </div>
-
-          <div class="skill-card" style="text-align: left; padding: 1.8rem;">
-            <i class="fas fa-futbol" style="display: block; text-align: center;"></i>
-            <h3 style="color: var(--accent-red); font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 0.8rem;">App Web — Club Futsal</h3>
-            <p style="font-size: 0.9rem; line-height: 1.7; color: #ccc;">Application Flask complète pour un club de futsal : back office admin, gestion des rôles, scores en direct via WebSockets, conformité RGPD.</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-green); font-family: var(--font-mono);">Flask · SQLite · SocketIO · Jinja2 · MySQL</p>
-          </div>
-
-          <div class="skill-card" style="text-align: left; padding: 1.8rem;">
-            <i class="fas fa-server" style="display: block; text-align: center;"></i>
-            <h3 style="color: var(--accent-red); font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 0.8rem;">Home Lab Active Directory</h3>
-            <p style="font-size: 0.9rem; line-height: 1.7; color: #ccc;">Laboratoire d'attaque/défense en réseau isolé : exploitation et post-exploitation de machines vulnérables, attaques Active Directory (Kerberoasting, Pass-the-Hash).</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-green); font-family: var(--font-mono);">Kali · VirtualBox · Active Directory · Hashcat</p>
-          </div>
-
-          <div class="skill-card" style="text-align: left; padding: 1.8rem;">
-            <i class="fas fa-fish" style="display: block; text-align: center;"></i>
-            <h3 style="color: var(--accent-red); font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 0.8rem;">Campagne Phishing — Iboo</h3>
-            <p style="font-size: 0.9rem; line-height: 1.7; color: #ccc;">Campagne de sensibilisation conçue de A à Z pendant mon stage : faux mail, fausse page de connexion, déploiement Gophish. Validée par la direction.</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-green); font-family: var(--font-mono);">Gophish · Social engineering · Azure · Intune</p>
-          </div>
-
-          <div class="skill-card" style="text-align: left; padding: 1.8rem;">
-            <i class="fas fa-flag" style="display: block; text-align: center;"></i>
-            <h3 style="color: var(--accent-red); font-family: var(--font-mono); font-size: 0.95rem; letter-spacing: 1px; margin-bottom: 0.8rem;">Root-Me — 575 pts</h3>
-            <p style="font-size: 0.9rem; line-height: 1.7; color: #ccc;">46 challenges résolus : Web Serveur (275 pts), Web Client (170 pts), App Script (50 pts). SQLi, XSS, LFI, SSTI, JWT bypass, misconfig Nginx, abus d'API.</p>
-            <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--accent-green); font-family: var(--font-mono);">Burp Suite · SQLMap · Python</p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Statistiques -->
-    <section id="statistiques" class="section">
-      <div class="container">
-        <h2 class="section-title">Statistiques</h2>
-        <div class="stats-container">
-          <div class="stat-item">
-            <i class="fas fa-flag"></i>
-            <span class="stat-number" data-target="575">0</span>
-            <span class="stat-label">Root-Me points</span>
-          </div>
-          <div class="stat-item">
-            <i class="fas fa-trophy"></i>
-            <span class="stat-number" data-target="46">0</span>
-            <span class="stat-label">Challenges Root-Me résolus</span>
-          </div>
-          <div class="stat-item">
-            <i class="fas fa-certificate"></i>
-            <span class="stat-number" data-target="1">0</span>
-            <span class="stat-label">Certification (EJPT en cours)</span>
-          </div>
-          <div class="stat-item">
-            <i class="fas fa-server"></i>
-            <span class="stat-number" data-target="2">0</span>
-            <span class="stat-label">Home Lab (attaque/défense)</span>
-          </div>
-          <div class="stat-item">
-            <i class="fas fa-fish"></i>
-            <span class="stat-number" data-target="1">0</span>
-            <span class="stat-label">Campagne phishing en entreprise</span>
+          <div class="terminal-output" id="terminal-body" role="log" aria-live="polite"></div>
+          <div class="terminal-input-row">
+            <span class="terminal-prompt" aria-hidden="true">$</span>
+            <input type="text" id="terminal-input" placeholder="help, ls, cd projets, scan..." autocomplete="off" spellcheck="false" aria-label="Entrée terminal">
           </div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2 class="section-title">Contact</h2>
-        <div class="contact-info">
-          <p><i class="fas fa-map-marker-alt"></i> Île-de-France — mobile partout, disponible pour tout déplacement</p>
-          <p><i class="fas fa-phone"></i> <a href="tel:+33767091154">07 67 09 11 54</a></p>
-          <p><i class="fas fa-envelope"></i> <a href="mailto:abdelmouezamine@gmail.com">abdelmouezamine@gmail.com</a></p>
-          <p><i class="fab fa-linkedin"></i> <a href="https://linkedin.com/in/abdelmouez" target="_blank" rel="noopener">linkedin.com/in/abdelmouez</a></p>
-          <p><i class="fab fa-github"></i> <a href="https://github.com/Mo3ez" target="_blank" rel="noopener">github.com/Mo3ez</a></p>
-          <p><i class="fas fa-briefcase"></i> Recherche alternance cybersécurité offensive — septembre 2027 (rythme 2 sem. entreprise / 2 sem. école)</p>
-          <a href="https://linkedin.com/in/abdelmouez" target="_blank" rel="noopener" class="btn btn-cv" style="margin-top:0.5rem;"><i class="fab fa-linkedin"></i> Me contacter sur LinkedIn</a>
+    <section id="contact" class="section reveal">
+      <div class="container contact-grid">
+        <div class="contact-main">
+          <p class="eyebrow">05 / Contact</p>
+          <h2>Discutons de votre alternance 2027.</h2>
+          <p class="contact-desc">
+            Rythme 2 semaines entreprise / 2 semaines école dès septembre 2027 (24 mois). Mobile en Île-de-France et à Angers.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:abdelmouezamine@gmail.com" class="contact-line">
+              <i class="fas fa-envelope"></i> abdelmouezamine@gmail.com
+            </a>
+            <a href="tel:+33767091154" class="contact-line">
+              <i class="fas fa-phone"></i> 07 67 09 11 54
+            </a>
+            <a href="https://linkedin.com/in/abdelmouez" target="_blank" rel="noopener" class="contact-line">
+              <i class="fab fa-linkedin"></i> linkedin.com/in/abdelmouez
+            </a>
+            <a href="https://github.com/Mo3ez" target="_blank" rel="noopener" class="contact-line">
+              <i class="fab fa-github"></i> github.com/Mo3ez
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-qr">
+          <img src="assets/qr-email.png" alt="QR code pour envoyer un email à Abdelmouez Amine" id="qr-email" loading="lazy">
+          <span>Scanner pour m’écrire</span>
         </div>
       </div>
     </section>
-
-    <footer>
-      <div class="container">
-        <div class="social-row">
-          <a href="https://linkedin.com/in/abdelmouez" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i> LinkedIn</a>
-          <a href="https://github.com/Mo3ez" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i> GitHub</a>
-          <a href="mailto:abdelmouezamine@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i> Email</a>
-        </div>
-        <p>© 2026 Abdelmouez Amine — Tous droits réservés</p>
-      </div>
-    </footer>
   </main>
 
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Abdelmouez Amine — MD-CORE</p>
+      <div class="footer-links">
+        <a href="https://linkedin.com/in/abdelmouez" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Mo3ez" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:abdelmouezamine@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
 
-  <script src="script.js?v=6"></script>
-  <script src="chatbot.js?v=1"></script>
+  <script src="script.js"></script>
+  <!-- Chatbot : décommenter lorsque chatbot.js est prêt -->
+  <!-- <script src="chatbot.js"></script> -->
 </body>
 </html>
