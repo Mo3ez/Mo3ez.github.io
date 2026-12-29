@@ -689,10 +689,11 @@ img {
   width: 148px;
   height: 148px;
   border-radius: 6px;
-  background: #fff;
-  padding: 6px;
+  background: transparent; /* ou enlève background + padding */
+  padding: 0;
   margin: 0 auto 10px;
 }
+
 
 .contact-qr span {
   font-family: var(--font-mono);
