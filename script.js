@@ -1,515 +1,393 @@
-// script.js - Portfolio cyber d'Abdelmouez Amine
+/* =========================================================
+   abdelmouezamine.fr — Script principal (Vanilla ES6)
+   ========================================================= */
+
 document.addEventListener('DOMContentLoaded', () => {
-  // ----- 1. CURSEUR PERSONNALISÉ -----
-  const cursor = document.querySelector('.cursor');
-  if (window.innerWidth > 768) {
-    document.addEventListener('mousemove', (e) => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
+  // ----- 1. MENU MOBILE -----
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
     });
-    const hoverables = document.querySelectorAll('a, button, .btn, .skill-card, .terminal, .nav-link');
-    hoverables.forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      });
     });
-  } else {
-    cursor.style.display = 'none';
   }
 
-  // ----- 2. FOND BINAIRE -----
-  const canvas = document.getElementById('matrix');
-  const ctx = canvas.getContext('2d');
-  let width, height, columns, drops = [];
-  function initMatrix() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width;
-    canvas.height = height;
-    columns = Math.floor(width / 20);
-    drops = [];
-    for (let i = 0; i < columns; i++) {
-      drops[i] = Math.floor(Math.random() * -height);
-    }
-  }
-  function drawMatrix() {
-    ctx.fillStyle = 'rgba(10, 12, 15, 0.05)';
-    ctx.fillRect(0, 0, width, height);
-    ctx.fillStyle = '#0f0';
-    ctx.font = '15px monospace';
-    for (let i = 0; i < drops.length; i++) {
-      const text = Math.random() > 0.5 ? '0' : '1';
-      ctx.fillText(text, i * 20, drops[i] * 20);
-      if (drops[i] * 20 > height && Math.random() > 0.975) {
-        drops[i] = 0;
-      }
-      drops[i]++;
-    }
-    requestAnimationFrame(drawMatrix);
-  }
-  window.addEventListener('resize', initMatrix);
-  initMatrix();
-  drawMatrix();
-
-  // ----- 3. ANIMATION AU SCROLL -----
-  const sections = document.querySelectorAll('.section');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.2 });
-  sections.forEach(section => observer.observe(section));
-
-  // ----- 4. COMPTEUR DE STATISTIQUES -----
-  const statNumbers = document.querySelectorAll('.stat-number');
-  const statsSection = document.getElementById('statistiques');
-  let countingStarted = false;
-  function startCounting() {
-    if (countingStarted) return;
-    countingStarted = true;
-    statNumbers.forEach(stat => {
-      const target = parseInt(stat.getAttribute('data-target'));
-      let current = 0;
-      const increment = target / 60;
-      const updateCounter = () => {
-        current += increment;
-        if (current < target) {
-          stat.innerText = Math.floor(current);
-          requestAnimationFrame(updateCounter);
-        } else {
-          stat.innerText = target + (target === 575 ? '+' : '');
+  // ----- 2. APPARITION AU SCROLL (IntersectionObserver) -----
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
         }
-      };
-      updateCounter();
-    });
+      });
+    }, { threshold: 0.12 });
+
+    revealItems.forEach(el => observer.observe(el));
+  } else {
+    revealItems.forEach(el => el.classList.add('is-visible'));
   }
-  const statsObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        startCounting();
+
+  // ----- 3. TRACKING GA4 (QR code) -----
+  const qrEmail = document.getElementById('qr-email');
+  if (qrEmail) {
+    qrEmail.addEventListener('click', () => {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'scan_qr', {
+          event_category: 'engagement',
+          event_label: 'QR vers email'
+        });
       }
     });
-  }, { threshold: 0.3 });
-  statsObserver.observe(statsSection);
+  }
 
-  // ----- 5. BOUTON TÉLÉCHARGER CV -----
-  const downloadBtn = document.getElementById('download-cv');
-  downloadBtn.addEventListener('click', (e) => {
-    e.preventDefault();
-    downloadBtn.classList.add('downloading');
-    setTimeout(() => {
-      downloadBtn.classList.remove('downloading');
-      const link = document.createElement('a');
-      link.href = 'assets/cv.pdf';
-      link.download = 'CV_Abdelmouez_Amine.pdf';
-      link.click();
-    }, 300);
-  });
-
-  // ----- 6. TERMINAL INTERACTIF -----
+  // ----- 4. TERMINAL INTERACTIF (sécurisé, zéro innerHTML) -----
   const terminalInput = document.getElementById('terminal-input');
   const terminalBody = document.getElementById('terminal-body');
-  if (!terminalInput || !terminalBody) {
-    console.error('Terminal elements not found');
-    return;
-  }
-  // Plus de focus automatique : l'utilisateur clique pour activer
+  if (!terminalInput || !terminalBody) return;
 
-  // Structure du système de fichiers
+  // Système de fichiers virtuel (à jour : sans eJPT, sans nom d'entreprise juridique)
   const root = {
     type: 'dir',
     content: {
-      'README.md': { type: 'file', content: `# Abdelmouez Amine - Portfolio Cyber
-
-Bienvenue dans mon terminal interactif. Il retrace mon parcours en cybersécurité.
-
-Commandes utiles : help, ls, cd <dossier>, cat <fichier>, pwd, clear, date, whoami, tree` },
-      'college': { type: 'dir', content: {
-        'snt.txt': { type: 'file', content: 'Collège : spécialité SNT (Sciences Numériques et Technologie). Initiation à Scratch, logique algorithmique, premiers pas en programmation.' }
-      } },
-      'lycee': { type: 'dir', content: {
-        'specialites.md': { type: 'file', content: 'Lycée : spécialités NSI (Numérique et Sciences Informatiques) et Mathématiques.\n- NSI : Python avancé (POO), SQL, HTML/CSS, algorithmique.\n- Maths : raisonnement logique, probabilités, modélisation.' }
-      } },
-      'bts': { type: 'dir', content: {
-        'ciel_ir.txt': { type: 'file', content: `BTS CIEL option IR (Informatique et Réseaux) - Chemillé-en-Anjou (2024-2026)
-- Python procédural et orienté objet
-- HTML, CSS, JavaScript
-- Administration Linux/Windows
-- Supervision réseau, sécurité équipements Cisco (VLAN, routage, SSH, VPN)
-- Bases de données : requêtes SQL, traitement Python` },
-        'projet_BTS.txt': { type: 'file', content: `Projet BTS : SAM – supervision de machines-outils par vision IA (session 2026, équipe de 3)
-- Détection de la colonne lumineuse et de sa couleur avec YOLOv8
-- Flux caméras RTSP via FFmpeg, association machine/colonne par marqueurs ArUco
-- Interface web de supervision (Flask) avec rôles et alertes
-- Base MySQL, déploiement Docker Compose, HTTPS (Nginx)
-- Sécurité applicative : scrypt, SQL paramétré, CSP, tests pytest
-
-👉 Pour plus de détails, explore : /projets/supervision_ia/README.md` }
-      } },
-      'autodidacte': { type: 'dir', content: {
-        'pentest.txt': { type: 'file', content: `Apprentissage autodidacte en cybersécurité
-- Mentorat avec un ingénieur en cybersécurité : pentesting, défense réseau, analyse de vulnérabilités
-- Pratique Root-Me (575+ points) — Web offensif : SQLi, XSS, PHP injection, JWT bypass
-- Participation à des CTF
-- Home Lab (2 environnements) : attaque (Kali, Metasploit) et défense (Active Directory, Debian)
-- Active Directory : Kerberoasting, Pass-the-Hash` }
-      } },
-      'esiea': { type: 'dir', content: {
-        'cycle_ingenieur.txt': { type: 'file', content: 'École d\'ingénieurs ESIEA - Cycle ingénieur Cybersécurité (campus d\'Ivry-sur-Seine)\nAnnée en cours à l\'école ; alternance visée à partir de septembre 2027 (rythme 2 sem. école / 2 sem. entreprise).' }
-      } },
-      'stage': { type: 'dir', content: {
-        'iboo_technologies.txt': { type: 'file', content: `Stage Technicien Informatique et Réseaux - Iboo-Technologies (Mai 2025 – Juillet 2025)
-- Configuration machines/environnements sécurisés (Intune, Azure, Windows)
-- Audit sécurité réseau/système : détection vulnérabilités, analyse trafic
-- Campagne de phishing complète (Gophish) : faux mail + fausse page de connexion, proposée par moi et validée par la direction
-- Développement scripts d'automatisation (Python/Bash)
-Environnement : Microsoft Intune, Azure, Windows Server, Kali, Debian, AD, Wireshark, Nmap, Burp Suite, Gobuster.` }
-      } },
-      'projets': { type: 'dir', content: {
-        'pentest_android': { type: 'dir', content: {
-          'README.md': { type: 'file', content: `# Projet 1 – Pentest Android
-**Simulation d'attaque mobile en environnement de test**
-
-## Contexte
-Dans le cadre de mon apprentissage en cybersécurité offensive, j'ai réalisé un test d'intrusion sur un appareil Android (environnement contrôlé) afin de comprendre les mécanismes d'infection via applications malveillantes et les risques associés.
-
-## Objectifs
-- Créer une APK malveillante intégrant un payload Meterpreter.
-- Tester l'ouverture d'une session à distance avec accès aux ressources (caméra, micro, fichiers).
-- Analyser les permissions Android et les risques pour l'utilisateur.
-- Rédiger un rapport d'analyse.
-
-## Méthodologie
-1. **Mise en place** : Installation de Kali Linux, configuration d'un réseau isolé, appareil Android de test.
-2. **Génération du payload** : Utilisation de msfvenom pour créer un payload Android (format APK).
-3. **Intégration** : Intégration du payload dans une application légitime via APKTool pour éviter les suspicions.
-4. **Exploitation** : Ouverture d'un listener Metasploit, installation de l'APK sur l'appareil, obtention d'une session Meterpreter.
-5. **Post-exploitation** : Accès à la caméra, au micro, aux fichiers, aux SMS, etc.
-6. **Analyse** : Étude des permissions demandées, des traces laissées, et rédaction de recommandations.
-
-## Compétences développées
-- Pentest mobile (bases)
-- Utilisation de Metasploit et msfvenom
-- Reverse engineering basique d'APK
-- Analyse des risques applicatifs
-
-## Environnement technique
-Kali Linux, Metasploit, msfvenom, APKTool, Android SDK, VirtualBox.` }
-        } },
-        'supervision_ia': { type: 'dir', content: {
-          'README.md': { type: 'file', content: `# Projet 2 – SAM : supervision de machines-outils par IA
-**Projet BTS CIEL IR (session 2026) – équipe de 3 – commanditaire : Jogam Composants**
-Code : github.com/Mo3ez/Machines_Outils_2026
-
-## Principe
-Des caméras filment les colonnes lumineuses des machines. Un modèle YOLOv8 localise la colonne, la couleur allumée est identifiée, puis l'état est horodaté en base et affiché sur une interface web temps réel.
-
-## Architecture
-Caméras RTSP -> FFmpeg -> file d'images -> worker YOLO unique -> API Flask (token) -> MySQL -> interface web (Nginx HTTPS)
-Producteur/consommateur : un thread par caméra, un seul worker YOLO. Stable quel que soit le nombre de caméras (évite les crashs PyTorch multi-thread).
-
-## Fonctionnalités
-- Acquisition RTSP (H.264) via FFmpeg, reconnexion automatique
-- Détection de la colonne (YOLOv8) et de la couleur allumée
-- Association colonne/machine par marqueurs ArUco
-- Dashboard, flux caméras, historique, alertes, rapports, stats
-- Authentification avec rôles (admin / technicien / superviseur)
-
-## Sécurité applicative
-- Mots de passe hachés (scrypt + sel), SQL 100% paramétré
-- En-têtes CSP, X-Frame-Options, cookies HttpOnly/Secure/SameSite
-- Anti-force brute sur la connexion, API protégée par jeton
-- HTTPS (TLS 1.2/1.3), liaison base chiffrée en SSL
-- Limites connues documentées : pas de CSRF, limiteur en mémoire
-
-## Ma part
-Vision, IA, interface web et sécurité applicative.
-
-## Environnement technique
-Python, Flask, YOLOv8, OpenCV, FFmpeg, MySQL, Nginx, Docker Compose, pytest.` }
-        } }
-      } }
+      'README.md': {
+        type: 'file',
+        content: [
+          'Abdelmouez Amine — Pentest & Sécurité des applications IA',
+          'Recherche alternance 24 mois dès septembre 2027 (Île-de-France / Angers).',
+          '',
+          'Commandes : help, ls, cd <dossier>, cat <fichier>, pwd, tree, scan, clear, whoami, date'
+        ].join('\n')
+      },
+      'esiea': {
+        type: 'dir',
+        content: {
+          'cycle_ingenieur.txt': {
+            type: 'file',
+            content: [
+              'Cycle Ingénieur Cybersécurité — ESIEA, Ivry-sur-Seine (2026 - 2029)',
+              '3e année en cours.',
+              'Semestre international prévu à Sousse (Tunisie) : février - mai 2027.',
+              'Certification OSCP : en préparation (passage envisagé au printemps 2027).'
+            ].join('\n')
+          }
+        }
+      },
+      'bts': {
+        type: 'dir',
+        content: {
+          'ciel_ir.txt': {
+            type: 'file',
+            content: [
+              'BTS CIEL option IR — Lycée de l’Hyrôme, Chemillé-en-Anjou (2024 - 2026)',
+              'Obtenu avec 15/20 de moyenne.',
+              'Stack : Python, SQL, réseaux Cisco (VLAN, VPN, SSH), admin Linux/Windows.'
+            ].join('\n')
+          }
+        }
+      },
+      'experiences': {
+        type: 'dir',
+        content: {
+          'iboo_technologies.txt': {
+            type: 'file',
+            content: [
+              'Stage Cybersécurité, Systèmes & Réseaux — Iboo-Technologies (Mai - Juil. 2025)',
+              '- Audit autorisé téléphonie IP 3CX (énumération, TLS, force brute) + rapport',
+              '- Campagne de phishing interne (Gophish) : 1 seul clic (<10%)',
+              '- Administration PME multi-clients (10 à 50 postes) : Azure, Intune, AD, PowerShell',
+              '- Audits réseau/web : Burp Suite, Nmap, Wireshark, Gobuster'
+            ].join('\n')
+          },
+          'md_core.txt': {
+            type: 'file',
+            content: [
+              'MD-CORE — Micro-entreprise IT, IA & Automatisation (Août 2026 - Présent)',
+              '- Solutions digitales sur mesure pour professionnels.',
+              '- 1er client livré en <15 jours (site vitrine responsive, SEO local, devis en ligne).'
+            ].join('\n')
+          }
+        }
+      },
+      'projets': {
+        type: 'dir',
+        content: {
+          'securite_ia': {
+            type: 'dir',
+            content: {
+              'README.md': {
+                type: 'file',
+                content: [
+                  'Microservice de Sécurité IA & Vérification de Citations (Oct. 2026 - Présent)',
+                  'Projet confidentiel — SaaS juridique.',
+                  '- Stack : Python, FastAPI, Pydantic, Ollama (LLM locaux), Presidio (PII), SHA-256.',
+                  '- Garde-fou anti-prompt-injection 3 couches : 94,4% détection adversariale (17/18).',
+                  '- Évaluation sur 127 citations annotées : 94,5% précision, 100% hallucinations bloquées.',
+                  '- 46 tests automatisés.'
+                ].join('\n')
+              }
+            }
+          },
+          'sam_vision_ia': {
+            type: 'dir',
+            content: {
+              'README.md': {
+                type: 'file',
+                content: [
+                  'SAM — Supervision industrielle par vision IA (Janv. - Juin 2026)',
+                  'Chef de projet (équipe de 3) · Partenariat Jogam Composants.',
+                  'Code : https://github.com/Mo3ez/Machines_Outils_2026',
+                  '- YOLOv8 repère les colonnes lumineuses, OpenCV détecte la couleur LED active,',
+                  '  les marqueurs ArUco associent chaque colonne à sa machine.',
+                  '- Déployé sur NVIDIA Jetson Orin Nano (>95% précision, latence <5 s).',
+                  '- Backend Flask / MariaDB, Nginx HTTPS, Docker, VPN Tailscale.'
+                ].join('\n')
+              }
+            }
+          },
+          'home_lab': {
+            type: 'dir',
+            content: {
+              'README.md': {
+                type: 'file',
+                content: [
+                  'Home Lab Offensif, Mobile & Défensif (2025 - Présent)',
+                  '- Environnement isolé VirtualBox / Kali Linux.',
+                  '- Expérimentation d’outils open source dont Decepticon (bittersecurity).',
+                  '- Pentest mobile Android : msfvenom, Meterpreter, repackaging APKTool.',
+                  '- Active Directory : Kerberoasting, Pass-the-Hash.'
+                ].join('\n')
+              }
+            }
+          },
+          'root_me.txt': {
+            type: 'file',
+            content: [
+              'Root-Me : Azzaooo',
+              '575+ points · 46 challenges résolus',
+              'Focus : Web Serveur (SQLi, LFI, SSTI, JWT bypass), Web Client (XSS), App Script.'
+            ].join('\n')
+          }
+        }
+      }
     }
   };
 
   let pathStack = [root];
   let currentDir = root;
 
-  function printLine(text, color = '#00ff9d') {
+  function printLine(text, variant = '') {
     const line = document.createElement('div');
-    line.className = 'line';
-    line.style.color = color;
-    line.innerText = text;
+    line.className = 'term-line' + (variant ? ` is-${variant}` : '');
+    line.textContent = text;
     terminalBody.appendChild(line);
     terminalBody.scrollTop = terminalBody.scrollHeight;
   }
 
   function getPathString() {
     if (pathStack.length === 1) return '/';
-    let path = '';
+    const segments = [];
     for (let i = 1; i < pathStack.length; i++) {
-      const parent = pathStack[i-1];
+      const parent = pathStack[i - 1];
       const child = pathStack[i];
-      const name = Object.keys(parent.content).find(key => parent.content[key] === child);
-      path += '/' + name;
+      const name = Object.keys(parent.content).find(k => parent.content[k] === child);
+      if (name) segments.push(name);
     }
-    return path;
+    return '/' + segments.join('/');
   }
 
-  function processCommand(cmd) {
-    const parts = cmd.trim().split(' ');
+  function printTree(node, prefix = '') {
+    const entries = Object.keys(node.content || {}).sort();
+    entries.forEach((name, idx) => {
+      const isLast = idx === entries.length - 1;
+      const connector = isLast ? '└── ' : '├── ';
+      const item = node.content[name];
+      printLine(prefix + connector + name + (item.type === 'dir' ? '/' : ''));
+      if (item.type === 'dir') {
+        printTree(item, prefix + (isLast ? '    ' : '│   '));
+      }
+    });
+  }
+
+  async function runScan() {
+    printLine('[RUNNING CLIENT RECON...]', 'accent');
+
+    let gpu = null;
+    try {
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if (gl) {
+        const ext = gl.getExtension('WEBGL_debug_renderer_info');
+        if (ext) gpu = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL).replace(/\/.*$/, '').trim();
+      }
+    } catch (_) {}
+
+    const ua = navigator.userAgent;
+    const os = /Windows NT 1[01]/.test(ua) ? 'Windows 10/11'
+      : /Windows/.test(ua) ? 'Windows'
+      : /Android/.test(ua) ? 'Android'
+      : /iPhone|iPad/.test(ua) ? 'iOS'
+      : /Mac OS X/.test(ua) ? 'macOS'
+      : /Linux/.test(ua) ? 'Linux' : 'Unknown';
+
+    const browser = /Edg\//.test(ua) ? 'Edge'
+      : /OPR\//.test(ua) ? 'Opera'
+      : /Chrome\//.test(ua) ? 'Chrome'
+      : /Firefox\//.test(ua) ? 'Firefox'
+      : /Safari\//.test(ua) ? 'Safari' : 'Unknown';
+
+    const cores = navigator.hardwareConcurrency || null;
+    const ram = navigator.deviceMemory ? `${navigator.deviceMemory} GB` : null;
+    const dpr = window.devicePixelRatio || 1;
+    const display = `${window.screen.width}x${window.screen.height}${dpr >= 2 ? ` (Retina ${dpr}x)` : ''}`;
+
+    let ip = null;
+    let location = null;
+    let isp = null;
+    try {
+      const r1 = await fetch('https://api.ipify.org?format=json');
+      const j1 = await r1.json();
+      if (j1.ip) {
+        const parts = j1.ip.split('.');
+        ip = parts.length === 4 ? `${parts[0]}.${parts[1]}.${parts[2]}.xxx` : j1.ip;
+        const r2 = await fetch('https://ipwho.is/' + encodeURIComponent(j1.ip));
+        const j2 = await r2.json();
+        const loc = [j2.city, j2.region, j2.country].filter(Boolean).join(', ');
+        if (loc) location = loc;
+        isp = (j2.connection && j2.connection.isp) || j2.org || null;
+      }
+    } catch (_) {}
+
+    const row = (label, value) => {
+      if (!value) return;
+      printLine(`  ${label.padEnd(13, ' ')}${value}`, 'ok');
+    };
+
+    printLine('  ── NETWORK ──────────────────', 'accent');
+    row('IP', ip);
+    row('Location', location);
+    row('ISP', isp);
+    printLine('  ── SYSTEM ───────────────────', 'accent');
+    row('OS', os);
+    row('Browser', browser);
+    printLine('  ── HARDWARE ─────────────────', 'accent');
+    row('CPU Cores', cores ? String(cores) : null);
+    row('RAM', ram);
+    row('GPU', gpu);
+    row('Display', display);
+    printLine('[done]', 'accent');
+  }
+
+  function processCommand(raw) {
+    const parts = raw.trim().split(/\s+/);
     const command = parts[0].toLowerCase();
-    const args = parts.slice(1);
+    const arg = parts[1];
 
     switch (command) {
       case 'help':
-        printLine('Commandes disponibles :', '#ff3366');
-        printLine('  ls                      - Liste le contenu du dossier courant');
-        printLine('  cd <dossier>            - Change de dossier (ex: cd college)');
-        printLine('  cd ..                   - Revenir au dossier parent');
-        printLine('  cat <fichier>           - Affiche le contenu d\'un fichier');
-        printLine('  pwd                     - Affiche le chemin courant');
-        printLine('  clear                   - Efface le terminal');
-        printLine('  whoami                   - Affiche ton identité');
-        printLine('  date                     - Affiche la date actuelle');
-        printLine('  tree                     - Affiche l\'arborescence simplifiée');
-        printLine('  scan                     - Effectue un scan OSINT sur la cible actuelle');
-        printLine('  help                     - Affiche cette aide');
+        printLine('Commandes disponibles :', 'accent');
+        printLine('  ls             Liste le contenu du dossier courant');
+        printLine('  cd <dossier>   Change de dossier (cd .. pour remonter)');
+        printLine('  cat <fichier>  Affiche le contenu d’un fichier');
+        printLine('  pwd            Affiche le chemin courant');
+        printLine('  tree           Affiche l’arborescence complète');
+        printLine('  whoami         Identité & positionnement');
+        printLine('  scan           Reconnaissance client en direct');
+        printLine('  date           Date actuelle');
+        printLine('  clear          Efface le terminal');
         break;
-      case 'ls':
-        if (currentDir.type !== 'dir') {
-          printLine('Erreur : pas un dossier.', '#ff3366');
-        } else {
-          const items = Object.keys(currentDir.content || {}).sort();
-          if (items.length === 0) {
-            printLine('(dossier vide)');
-          } else {
-            let output = '';
-            items.forEach(item => {
-              const type = currentDir.content[item].type;
-              output += (type === 'dir' ? '📁 ' : '📄 ') + item + '   ';
-            });
-            printLine(output);
-          }
-        }
+
+      case 'ls': {
+        const items = Object.keys(currentDir.content || {}).sort();
+        const line = items.map(name => (
+          currentDir.content[name].type === 'dir' ? `${name}/` : name
+        )).join('   ');
+        printLine(line || '(dossier vide)', 'ok');
         break;
+      }
+
       case 'cd':
-        if (args.length === 0) {
+        if (!arg) {
           pathStack = [root];
           currentDir = root;
-          printLine('Retour à la racine.');
-        } else if (args[0] === '..') {
+          printLine(getPathString());
+        } else if (arg === '..') {
           if (pathStack.length > 1) {
             pathStack.pop();
             currentDir = pathStack[pathStack.length - 1];
-            printLine('Dossier parent.');
-          } else {
-            printLine('Déjà à la racine.');
           }
+          printLine(getPathString());
+        } else if (currentDir.content[arg] && currentDir.content[arg].type === 'dir') {
+          currentDir = currentDir.content[arg];
+          pathStack.push(currentDir);
+          printLine(getPathString());
         } else {
-          const target = args[0];
-          if (currentDir.type !== 'dir') {
-            printLine('Erreur : pas un dossier.', '#ff3366');
-          } else if (currentDir.content[target] && currentDir.content[target].type === 'dir') {
-            currentDir = currentDir.content[target];
-            pathStack.push(currentDir);
-            printLine(`Vous êtes dans ${getPathString()}`);
-          } else {
-            printLine(`Dossier '${target}' introuvable.`, '#ff3366');
-          }
+          printLine(`cd: ${arg}: dossier introuvable`, 'accent');
         }
         break;
+
       case 'cat':
-        if (args.length === 0) {
-          printLine('cat : manque fichier.', '#ff3366');
+        if (!arg) {
+          printLine('cat: nom de fichier manquant', 'accent');
+        } else if (currentDir.content[arg] && currentDir.content[arg].type === 'file') {
+          printLine(currentDir.content[arg].content);
         } else {
-          const filename = args[0];
-          if (currentDir.type !== 'dir') {
-            printLine('Erreur : pas un dossier.', '#ff3366');
-          } else if (currentDir.content[filename] && currentDir.content[filename].type === 'file') {
-            printLine(currentDir.content[filename].content);
-          } else {
-            printLine(`Fichier '${filename}' introuvable.`, '#ff3366');
-          }
+          printLine(`cat: ${arg}: fichier introuvable`, 'accent');
         }
         break;
+
       case 'pwd':
         printLine(getPathString());
         break;
-      case 'whoami':
-        printLine('Abdelmouez Amine - Pentester / Red Team');
+
+      case 'tree':
+        printLine('/');
+        printTree(root);
         break;
+
+      case 'whoami':
+        printLine('Abdelmouez Amine — Pentest & Sécurité des applications IA (ESIEA)');
+        break;
+
       case 'date':
         printLine(new Date().toString());
         break;
-      case 'tree':
-        printLine('/');
-        printLine('  ├── college/');
-        printLine('  ├── lycee/');
-        printLine('  ├── bts/');
-        printLine('  │   ├── ciel_ir.txt');
-        printLine('  │   └── projet_BTS.txt');
-        printLine('  ├── autodidacte/');
-        printLine('  │   └── pentest.txt');
-        printLine('  ├── esiea/');
-        printLine('  │   └── cycle_ingenieur.txt');
-        printLine('  ├── stage/');
-        printLine('  │   └── iboo_technologies.txt');
-        printLine('  ├── projets/');
-        printLine('  │   ├── pentest_android/');
-        printLine('  │   │   └── README.md');
-        printLine('  │   └── supervision_ia/');
-        printLine('  │       └── README.md');
-        printLine('  └── README.md');
-        break;
+
       case 'scan':
-        (async function() {
-          printLine('[RUNNING RECON ON CURRENT TARGET...]', '#ff3366');
-          printLine('', '#00ff9d');
-
-          // GPU
-          let gpu = null;
-          try {
-            const c = document.createElement('canvas');
-            const gl = c.getContext('webgl') || c.getContext('experimental-webgl');
-            if (gl) {
-              const ext = gl.getExtension('WEBGL_debug_renderer_info');
-              if (ext) gpu = gl.getParameter(ext.UNMASKED_RENDERER_WEBGL).replace(/\/.*$/, '').trim();
-            }
-          } catch(e) {}
-
-          // OS / Browser
-          const ua = navigator.userAgent;
-          const os = /Windows NT 1[01]/.test(ua) ? 'Windows 10/11' : /Windows/.test(ua) ? 'Windows' : /Android/.test(ua) ? 'Android' : /iPhone|iPad/.test(ua) ? 'iOS' : /Mac OS X/.test(ua) ? 'macOS' : /Linux/.test(ua) ? 'Linux' : 'Unknown';
-          const browser = /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'Unknown';
-
-          // Device
-          let device = null;
-          const sm = ua.match(/;\s*(SM-[A-Z0-9]+)/);
-          const iph = ua.match(/iPhone OS ([\d_]+)/);
-          const am = ua.match(/Android[\s/][\d.]+;\s*([^)]+)\)/);
-          if (sm) device = 'Samsung ' + sm[1];
-          else if (iph) device = 'iPhone (iOS ' + iph[1].replace(/_/g, '.') + ')';
-          else if (/iPad/.test(ua)) device = 'iPad';
-          else if (am && !/Android/.test(am[1])) device = am[1].trim();
-
-          // Connection
-          const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-          let connection = null;
-          if (conn) {
-            const m = { wifi:'Wi-Fi', ethernet:'Ethernet', cellular:'Cellular', '4g':'4G LTE', '3g':'3G', '2g':'2G' };
-            const raw = (conn.type && conn.type !== 'unknown') ? conn.type : conn.effectiveType;
-            connection = m[raw] || raw || null;
-          }
-
-          // Battery
-          let battery = null;
-          try {
-            if (navigator.getBattery) {
-              const b = await navigator.getBattery();
-              battery = Math.round(b.level * 100) + '%' + (b.charging ? ' ⚡' : '');
-            }
-          } catch(e) {}
-
-          // Geo
-          let ip = null, location = null, isp = null;
-          try {
-            const r1 = await fetch('https://api.ipify.org?format=json');
-            const j1 = await r1.json();
-            if (j1.ip) {
-              const p = j1.ip.split('.');
-              ip = p.length === 4 ? p[0]+'.'+p[1]+'.'+p[2]+'.xxx' : j1.ip;
-              const r2 = await fetch('https://ipwho.is/' + j1.ip);
-              const j2 = await r2.json();
-              const loc = [j2.city, j2.region, j2.country].filter(Boolean).join(', ');
-              if (loc) location = loc;
-              isp = (j2.connection && j2.connection.isp) || j2.org || null;
-            }
-          } catch(e) {}
-
-          // Hardware
-          const cores = navigator.hardwareConcurrency || null;
-          const ram   = navigator.deviceMemory ? navigator.deviceMemory + ' GB' : null;
-          const dpr   = window.devicePixelRatio || 1;
-          const display = window.screen.width + 'x' + window.screen.height + (dpr >= 2 ? ' (Retina ' + dpr + 'x)' : '');
-
-          // Print results
-          const row = (label, value) => {
-            if (!value) return;
-            const pad = '               '.slice(label.length);
-            printLine('  ' + label + pad + value, '#00ff9d');
-          };
-
-          printLine('  ── NETWORK ─────────────────────────', '#ff3366');
-          row('IP', ip);
-          row('Location', location);
-          row('ISP', isp);
-          row('Connection', connection);
-          printLine('', '#00ff9d');
-          printLine('  ── SYSTEM ──────────────────────────', '#ff3366');
-          row('OS', os);
-          row('Browser', browser);
-          if (device) row('Device', device);
-          printLine('', '#00ff9d');
-          printLine('  ── HARDWARE ────────────────────────', '#ff3366');
-          if (cores)   row('CPU Cores', String(cores));
-          if (ram)     row('RAM', ram);
-          if (gpu)     row('GPU', gpu);
-          row('Display', display);
-          if (battery) row('Battery', battery);
-          printLine('', '#00ff9d');
-
-          let count = 0;
-          [ip, location, isp, connection, os, browser, device, cores, ram, gpu, battery].forEach(v => { if (v) count++; });
-          printLine('[' + count + ' data points collected — target identified]', '#ff3366');
-        })();
+        runScan();
         break;
+
       case 'clear':
-        terminalBody.innerHTML = '';
+        terminalBody.textContent = '';
         break;
+
       default:
-        printLine(`Commande inconnue: ${command}. Tapez 'help'.`, '#ff3366');
+        printLine(`Commande inconnue : ${command}. Tape "help".`, 'accent');
     }
   }
 
   // Message d'accueil
-  printLine('Bienvenue dans le terminal interactif d\'Abdelmouez.', '#00ff9d');
-  printLine('Tapez "help" pour voir les commandes disponibles.', '#00ff9d');
-  printLine('$ _', '#00ff9d');
+  printLine('abdelmouezamine.fr — CLI interactive', 'ok');
+  printLine('Tape "help" pour voir les commandes disponibles.');
 
-  // Gestion de l'entrée
+  // Écoute clavier
   terminalInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      const input = terminalInput.value.trim();
-      if (input === '') return;
+    if (e.key !== 'Enter') return;
+    const input = terminalInput.value.trim();
+    if (!input) return;
 
-      const cmdLine = document.createElement('div');
-      cmdLine.className = 'line';
-      cmdLine.innerHTML = `<span style="color:#ff3366;">$</span> ${input}`;
-      terminalBody.appendChild(cmdLine);
-
-      processCommand(input);
-
-      const promptLine = document.createElement('div');
-      promptLine.className = 'line';
-      promptLine.innerHTML = '$ <span class="cursor-blink">_</span>';
-      terminalBody.appendChild(promptLine);
-
-      terminalBody.scrollTop = terminalBody.scrollHeight;
-      terminalInput.value = '';
-    }
-  });
-
-  // ----- 7. SMOOTH SCROLL -----
-  document.querySelectorAll('.nav-link').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const targetId = link.getAttribute('href').substring(1);
-      const targetSection = document.getElementById(targetId);
-      if (targetSection) {
-        targetSection.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
+    printLine(`$ ${input}`, 'cmd');
+    processCommand(input);
+    terminalInput.value = '';
   });
 });
